@@ -199,6 +199,13 @@ footer strong{color:#fff;font-size:1.05rem}
 footer .fem{font-size:2rem;display:block;margin-bottom:12px}
 
 @media(prefers-reduced-motion:reduce){.hero-plane,.scroll-arrow,.hero-flags,.hero-mist{animation:none}}
+.bk-flag{display:inline-flex;align-items:center;gap:4px;background:#FBEAE8;color:var(--shu);border:1px solid #EBC4C0;font-size:0.70rem;font-weight:700;padding:3px 9px;border-radius:100px;letter-spacing:0.04em}
+.m-book{background:#F4F8F2;border:1px solid #D9E6D6;border-radius:12px;padding:15px 16px;margin-bottom:22px}
+.m-book-h{font-size:0.95rem;font-weight:700;color:#3A6B45;margin-bottom:6px}
+.m-book-note{font-size:0.84rem;line-height:1.7;color:#4A5A48;margin-bottom:12px}
+.m-book-btns{display:flex;gap:8px;flex-wrap:wrap}
+.m-bk{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:100px;font-size:0.83rem;font-weight:700;text-decoration:none;background:#fff;color:var(--matcha);border:1.5px solid var(--matcha);transition:all .18s}
+.m-bk:hover{background:var(--matcha);color:#fff}
 </style>
 </head>
 <body>
@@ -389,6 +396,21 @@ footer .fem{font-size:2rem;display:block;margin-bottom:12px}
 
 </div></div>
 <div class="wrap">
+<section class="memo-sec">
+  <div class="sec-eyebrow">Booking</div>
+  <div class="sec-title">🧳 行前預訂清單・多元預訂方式</div>
+  <p class="sec-desc">標示「📌 需預約」的卡片代表需事先安排。以下整理租車、住宿、票券等多元預訂管道（點擊前往）。</p>
+  <div class="memo-grid">
+    <div class="memo-card blue"><div class="memo-title"><span class="memo-num">🚗</span>租車・比價預約</div><div class="memo-body">出發前先預約自排車，並加選<strong>兒童安全座椅 ×2</strong> 與 <strong>ETC 卡</strong>。比價與預約管道多元：<br><a class="memo-cta" href="https://www.tabirai.net/car/" target="_blank" rel="noopener">Tabirai 日本租車比價 →</a> <a class="memo-cta" href="https://www2.tocoo.jp/" target="_blank" rel="noopener">ToCoo! →</a> <a class="memo-cta" href="https://www.kkday.com/" target="_blank" rel="noopener">KKday 租車 →</a></div></div>
+    <div class="memo-card green"><div class="memo-title"><span class="memo-num">🏨</span>高級旅館・5 晚住宿</div><div class="memo-body">虹夕諾雅、奈良屋、よろづや、明神館旺季常滿，建議<strong>提早數月訂房</strong>，並於訂房後電話預約會席與兒童餐。多元管道：<br><a class="memo-cta" href="https://www.ikyu.com/" target="_blank" rel="noopener">一休.com →</a> <a class="memo-cta" href="https://travel.rakuten.com.tw/" target="_blank" rel="noopener">楽天トラベル（繁中）→</a> <a class="memo-cta" href="https://www.jalan.net/" target="_blank" rel="noopener">じゃらん →</a> <a class="memo-cta" href="https://rlx.jp/" target="_blank" rel="noopener">Relux →</a> <a class="memo-cta" href="https://www.booking.com/" target="_blank" rel="noopener">Booking.com →</a></div></div>
+    <div class="memo-card"><div class="memo-title"><span class="memo-num">🎫</span>體驗・門票</div><div class="memo-body">草津「湯もみショー」建議先<strong>確認場次</strong>；富岡製絲場、雪猴公園、こんにゃくパーク多為<strong>現場購票</strong>。行程體驗可線上預訂：<br><a class="memo-cta" href="https://www.kusatsu-onsen.ne.jp" target="_blank" rel="noopener">草津觀光協會 →</a> <a class="memo-cta" href="https://www.klook.com/" target="_blank" rel="noopener">KLOOK →</a> <a class="memo-cta" href="https://www.kkday.com/" target="_blank" rel="noopener">KKday →</a></div></div>
+    <div class="memo-card"><div class="memo-title"><span class="memo-num">🍽️</span>熱門餐廳</div><div class="memo-body">川上庵等人氣店可<strong>電話或 Google 訂位／現場候位</strong>；高級旅館晚餐隨房預約即可。各地名物午餐（釜飯、山賊燒、水沢烏龍）多為現場排隊，建議避開尖峰。</div></div>
+    <div class="memo-card"><div class="memo-title"><span class="memo-num">🅿️</span>ETC・山岳道路</div><div class="memo-body">ETC 卡於取車時加租最方便；志賀草津高原線等山岳道路出發前務必查<strong>道路規制</strong>（詳見下方備忘 #4），並注意通行時段與加油時機。</div></div>
+    <div class="memo-card blue"><div class="memo-title"><span class="memo-num">✈️</span>機票・上網・保險</div><div class="memo-body">機票早訂價格較優；<strong>eSIM／WiFi 分享器</strong>可於 KKday／KLOOK 預訂，落地即用；別忘投保旅平險與不便險。<br><a class="memo-cta" href="https://www.kkday.com/" target="_blank" rel="noopener">eSIM / WiFi →</a></div></div>
+  </div>
+</section>
+</div>
+<div class="wrap">
 <section class="memo-sec" id="memo">
   <div class="sec-eyebrow">Essentials</div>
   <div class="sec-title">📌 出發前・關鍵備忘</div>
@@ -445,6 +467,8 @@ const MD={
     desc:'星野集團旗艦溫泉旅宿，依谷地與水流而建，客室散落於潺潺溪流與森林之間。傍晚的「嘉助」會席以信州食材入饌，泡完「meditation bath」溫泉後在房內聽水聲入眠。腹地內有野鳥森林與水療，是親子也能放慢腳步的隱世村落。',
     info:[{l:'房型',v:'水波／山路客室'},{l:'晚餐',v:'日本料理「嘉助」會席'},{l:'溫泉',v:'冥想湯・メディテイションバス'},{l:'親子',v:'兒童浴衣・會席兒童餐'}],
     tip:'💡 訂房同時預約「嘉助」晚餐與兒童餐，並備註過敏。村內以接駁車與步行移動，行李交給服務人員即可。',
+    book:[{l:'🏨 官網直訂',u:'https://hoshinoya.com/karuizawa/'},{l:'🔎 各平台比價',u:'https://www.google.com/search?q=星のや軽井沢+宿泊予約'},{l:'🛎 Booking.com',u:'https://www.booking.com/searchresults.html?ss=星のや軽井沢'}],
+    bookNote:'頂級度假村旺季常滿，建議提早數月訂房；亦可於一休.com、楽天トラベル比價。訂房後請來電預約「嘉助」會席與兒童餐並告知過敏（☎ +81 50-3134-8091）。',
     web:'https://hoshinoya.com/karuizawa/',map:'https://maps.google.com/?q=星のや軽井沢',appleMap:'https://maps.apple.com/?q=Hoshinoya+Karuizawa'},
 
   kumoba:{tag:'🌲 輕井澤・晨景',title:'雲場池',em:'🦢',bg:'linear-gradient(135deg,#E3EDDF,#B6CFA9)',
@@ -511,12 +535,17 @@ const MD={
     desc:'草津溫泉的心臟「湯畑」，每分鐘湧出大量高溫源泉，蒸氣裊裊、木製湯樋縱橫，夜晚點燈如夢似幻。一旁「熱乃湯」可觀賞傳統「湯もみ」表演——女性們以長木板攪拌降溫、邊唱草津節。是日本三大名泉之首，溫泉街繞一圈滿是樂趣。',
     info:[{l:'湯畑',v:'24h 開放・夜間點燈'},{l:'湯揉表演',v:'熱乃湯・每日數場（需門票）'},{l:'泉質',v:'強酸性硫磺泉'},{l:'親子',v:'溫泉街好逛・足湯免費'}],
     tip:'💡 湯揉表演場次固定，先查時刻表。源泉極酸，皮膚敏感者泡後沖淨；湯畑周邊石板濕滑，牽好孩子。',
+    book:[{l:'🎫 草津觀光協會（場次/購票）',u:'https://www.kusatsu-onsen.ne.jp'},{l:'🔎 KKday／KLOOK 票券',u:'https://www.google.com/search?q=草津 湯もみショー チケット'}],
+    bookNote:'「湯もみと踊りショー」於「熱乃湯」每日固定場次演出，旺季建議先上官網確認時刻並現場或線上購票；部分體驗平台（KKday／KLOOK）亦可預訂。',
+    bookTag:'確認場次',
     web:'https://www.kusatsu-onsen.ne.jp',map:'https://maps.google.com/?q=草津温泉 湯畑',appleMap:'https://maps.apple.com/?q=Kusatsu+Yubatake'},
 
   naraya:{tag:'♨️ 草津頂級旅宿・2 晚',title:'草津溫泉 奈良屋',em:'🏯',bg:'linear-gradient(135deg,#F7EFD6,#E6CE84)',
     desc:'湯畑旁創業逾140年的老舖旅館，引草津名湯「白旗源泉」，由專屬湯守每日守護泉質。數寄屋風客室典雅，會席以上州食材與當地野味入饌。位置就在湯畑徒步圈內，泡完湯散步看夜間點燈，是體驗草津最從容的據點。',
     info:[{l:'泉質',v:'白旗源泉・湯守管理'},{l:'晚餐',v:'上州食材會席'},{l:'位置',v:'湯畑徒步約 3 分'},{l:'親子',v:'兒童餐・浴衣可備'}],
     tip:'💡 訂房預約會席與兒童餐。旅館有專屬停車，但溫泉街道路窄，依指示停放。',
+    book:[{l:'🏨 官網直訂',u:'https://www.kusatsu-naraya.co.jp'},{l:'🔎 各平台比價',u:'https://www.google.com/search?q=草津温泉+奈良屋+宿泊予約'},{l:'🛎 Booking.com',u:'https://www.booking.com/searchresults.html?ss=草津温泉 奈良屋'}],
+    bookNote:'湯畑徒步圈老舖，連泊2晚建議提早預訂；亦可於一休.com、じゃらん比價。訂房同時預約會席與兒童餐（☎ +81 279-88-2311）。',
     web:'https://www.kusatsu-naraya.co.jp',map:'https://maps.google.com/?q=草津温泉 奈良屋',appleMap:'https://maps.apple.com/?q=Kusatsu+Naraya'},
 
   mizusawa:{tag:'🍜 群馬三大烏龍・午餐',title:'水澤烏龍麵（水沢うどん）',em:'🍜',bg:'linear-gradient(135deg,#F7EFD6,#E6CE84)',
@@ -553,6 +582,8 @@ const MD={
     desc:'創業逾360年的老舖旅館，桃山樣式的「桃山風呂」被登錄為國家有形文化財，挑高木造浴場氣派非凡。緊鄰雪猴公園與善光寺，地處信州溫泉鄉核心。會席以信州牛與當地山菜入饌，泡完歷史名湯在榻榻米上歇息，旅情十足。',
     info:[{l:'名湯',v:'桃山風呂（國家有形文化財）'},{l:'創業',v:'逾 360 年老舖'},{l:'晚餐',v:'信州牛・山菜會席'},{l:'位置',v:'近雪猴公園・善光寺'}],
     tip:'💡 桃山風呂有男女入浴時段輪替，先確認時間。訂房預約會席與兒童餐。',
+    book:[{l:'🏨 官網直訂',u:'https://www.yudanaka-yorozuya.com'},{l:'🔎 各平台比價',u:'https://www.google.com/search?q=湯田中温泉+よろづや+宿泊予約'},{l:'🛎 Booking.com',u:'https://www.booking.com/searchresults.html?ss=よろづや 湯田中'}],
+    bookNote:'桃山風呂名宿房數有限，建議提早預訂；亦可於楽天トラベル、じゃらん比價。預約晚餐與兒童餐，並確認桃山風呂入浴時段（☎ +81 269-33-2111）。',
     web:'https://www.yudanaka-yorozuya.com',map:'https://maps.google.com/?q=湯田中温泉 よろづや',appleMap:'https://maps.apple.com/?q=Yudanaka+Yorozuya'},
 
   zenkoji:{tag:'⛩️ 信州・古刹',title:'善光寺 ＋ 戒壇巡禮',em:'⛩️',bg:'linear-gradient(135deg,#DDE6F2,#A9C0E0)',
@@ -571,6 +602,8 @@ const MD={
     desc:'藏身松本山間溪谷的隱世旅宿，是「Relais & Châteaux」與「日本秘湯守會」雙重認證的名宿。招牌「立ち湯」露天風呂可站著泡、與森林溪流融為一體。料理以自家菜園與信州食材打造的「medicinal cuisine（藥膳養生料理）」聞名，是旅程尾聲沉澱身心的奢華據點。',
     info:[{l:'認證',v:'Relais & Châteaux・日本秘湯'},{l:'名湯',v:'立ち湯露天風呂（溪谷景）'},{l:'料理',v:'信州食材養生料理'},{l:'位置',v:'松本山間・約 40 分車程'}],
     tip:'💡 山路彎曲，傍晚前抵達較安心。訂房預約晚餐與兒童餐，並確認嬰幼兒入浴與備品。',
+    book:[{l:'🏨 官網直訂',u:'https://www.tobira-group.com/myojinkan/'},{l:'🔎 各平台比價',u:'https://www.google.com/search?q=扉温泉+明神館+宿泊予約'},{l:'🛎 Relux',u:'https://rlx.jp/'}],
+    bookNote:'Relais & Châteaux 秘湯名宿極熱門，務必提早預訂；高級旅館平台 Relux、一休.com 亦有刊登。預約養生晚餐與兒童餐，確認嬰幼兒入浴與備品（☎ +81 263-31-2301）。',
     web:'https://www.tobira-group.com/myojinkan/',map:'https://maps.google.com/?q=扉温泉 明神館',appleMap:'https://maps.apple.com/?q=Tobira+Onsen+Myojinkan'},
 
   matsumotojo:{tag:'🏯 國寶・現存天守',title:'松本城',em:'🏯',bg:'linear-gradient(135deg,#DDE6F2,#A9C0E0)',
@@ -595,6 +628,8 @@ const MD={
     desc:'松本城徒步圈內的老舖城市酒店，以民藝風格裝潢與在地工藝氛圍著稱，由松本知名的「ALPS」民藝家具點綴。地處中町、繩手通與車站之間，步行就能逛街吃飯、隔天還車也方便。結束山區與溫泉旅宿，最後一晚回到市區，採買伴手、收拾行李最從容。',
     info:[{l:'位置',v:'松本城徒步圈・近中町通'},{l:'風格',v:'民藝家具・在地工藝'},{l:'便利',v:'步行購物用餐・近車站'},{l:'親子',v:'市區機能佳・還車順路'}],
     tip:'💡 市區停車位有限，確認飯店停車方案。最後一晚補買伴手禮（七味粉、味噌、信州蕎麥），隔天往諏訪湖SA再回羽田。',
+    book:[{l:'🏨 官網直訂',u:'https://matsumotohotel-kagetsu.com'},{l:'🔎 各平台比價',u:'https://www.google.com/search?q=松本ホテル花月+予約'},{l:'🛎 Booking.com',u:'https://www.booking.com/searchresults.html?ss=松本ホテル花月'}],
+    bookNote:'市區飯店，最後一晚採買方便；亦可於一休.com、楽天トラベル比價。確認停車方案與兒童同住備品（☎ +81 263-32-0114）。',
     web:'https://matsumotohotel-kagetsu.com',map:'https://maps.google.com/?q=松本ホテル花月',appleMap:'https://maps.apple.com/?q=Matsumoto+Hotel+Kagetsu'}
 };
 
@@ -606,12 +641,13 @@ function openM(id){
     :`<div class="m-em" style="background:${d.bg||'linear-gradient(135deg,#EDF3FA,#C5D8EE)'}">${d.em||'📍'}</div>`;
   const info=d.info?`<div class="m-grid">${d.info.map(i=>`<div class="m-item"><div class="lbl">${i.l}</div><div class="val">${i.v}</div></div>`).join('')}</div>`:'';
   const tip=d.tip?`<div class="m-tip"><strong>📝 旅行小訣竅</strong>${d.tip}</div>`:'';
+  const book=d.book?`<div class="m-book"><div class="m-book-h">📋 預約方式</div>${d.bookNote?`<p class="m-book-note">${d.bookNote}</p>`:''}<div class="m-book-btns">${d.book.map(b=>`<a class="m-bk" href="${b.u}" target="_blank" rel="noopener">${b.l}</a>`).join('')}</div></div>`:'';
   const btns=`<div class="m-btns">
     ${d.web?`<a class="m-btn p" href="${d.web}" target="_blank" rel="noopener">🌐 官方網站</a>`:''}
     ${d.map?`<a class="m-btn s" href="${d.map}" target="_blank" rel="noopener">📍 Google Maps</a>`:''}
     ${d.appleMap?`<a class="m-btn s" href="${d.appleMap}" target="_blank" rel="noopener">🍎 Apple Maps</a>`:''}
   </div>`;
-  document.getElementById('mIn').innerHTML=`${hero}<div class="m-body"><div class="m-eye">${d.tag}</div><div class="m-title">${d.title}</div><p class="m-desc">${d.desc}</p>${info}${tip}${btns}</div>`;
+  document.getElementById('mIn').innerHTML=`${hero}<div class="m-body"><div class="m-eye">${d.tag}</div><div class="m-title">${d.title}</div><p class="m-desc">${d.desc}</p>${info}${tip}${book}${btns}</div>`;
   document.getElementById('mO').classList.add('on');
   document.body.style.overflow='hidden';
 }
@@ -629,6 +665,14 @@ const obs=new IntersectionObserver(entries=>{
   entries.forEach(en=>{if(en.isIntersecting){const i=dayIds.indexOf(en.target.id);if(i>=0){tabs.forEach(t=>t.classList.remove('on'));tabs[i].classList.add('on');tabs[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}}});
 },{rootMargin:'-25% 0px -65% 0px'});
 dayIds.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
+
+document.querySelectorAll('.vc[onclick]').forEach(vc=>{
+  const m=vc.getAttribute('onclick').match(/openM\('([^']+)'\)/);
+  if(m&&MD[m[1]]&&MD[m[1]].book){
+    const meta=vc.querySelector('.vc-meta');
+    if(meta){const s=document.createElement('span');s.className='bk-flag';s.textContent='📌 '+(MD[m[1]].bookTag||'需預約');meta.insertBefore(s,meta.firstChild);}
+  }
+});
 </script>
 </body>
 </html>
