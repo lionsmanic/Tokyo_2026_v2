@@ -21,10 +21,15 @@ html{font-size:17px;scroll-behavior:smooth}
 body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden}
 
 /* HERO — 藍染夜空 × 富士山 */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 24px 110px;overflow:hidden;background:linear-gradient(170deg,#141B33 0%,#1E3A5F 48%,#2D5F8A 100%)}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 620px 300px at 18% 26%,rgba(91,125,177,0.18) 0%,transparent 70%),radial-gradient(ellipse 460px 420px at 82% 72%,rgba(181,52,44,0.13) 0%,transparent 70%)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 24px 110px;overflow:hidden;background:linear-gradient(168deg,#0E2230 0%,#163A47 42%,#225C63 72%,#3F8A82 100%)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 680px 320px at 16% 22%,rgba(150,205,205,0.20) 0%,transparent 70%),radial-gradient(ellipse 520px 460px at 84% 70%,rgba(95,163,160,0.18) 0%,transparent 72%)}
 .hero-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 8% 12%,rgba(255,255,255,0.8) 0%,transparent 100%),radial-gradient(1px 1px at 20% 38%,rgba(255,255,255,0.5) 0%,transparent 100%),radial-gradient(2px 2px at 35% 7%,rgba(255,255,255,0.6) 0%,transparent 100%),radial-gradient(1px 1px at 50% 25%,rgba(255,255,255,0.45) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 65% 15%,rgba(255,255,255,0.7) 0%,transparent 100%),radial-gradient(1px 1px at 78% 42%,rgba(255,255,255,0.55) 0%,transparent 100%),radial-gradient(2px 2px at 88% 9%,rgba(255,255,255,0.6) 0%,transparent 100%),radial-gradient(1px 1px at 4% 58%,rgba(255,255,255,0.35) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 45% 52%,rgba(255,255,255,0.5) 0%,transparent 100%)}
-.hero-fuji{position:absolute;bottom:-6px;left:0;right:0;height:190px;pointer-events:none;opacity:.95}
+.hero-fuji{position:absolute;bottom:-6px;left:0;right:0;height:300px;pointer-events:none;opacity:1}
+.hero-sun{position:absolute;top:19%;left:50%;transform:translateX(-50%);width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(245,228,180,0.55) 0%,rgba(245,228,180,0.12) 45%,transparent 70%);filter:blur(2px);pointer-events:none}
+.hero-mist{position:absolute;left:-12%;right:-12%;height:90px;background:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(222,240,240,0.20),transparent 75%);pointer-events:none;z-index:1}
+.hero-mist.m1{bottom:150px;animation:drift 22s ease-in-out infinite}
+.hero-mist.m2{bottom:70px;opacity:.7;animation:drift 30s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translateX(-3%)}50%{transform:translateX(3%)}}
 .hero-plane{position:absolute;top:17%;font-size:2rem;animation:fly 14s linear infinite;filter:drop-shadow(0 0 10px rgba(255,220,150,0.5));z-index:2}
 @keyframes fly{0%{left:-8%}100%{left:108%}}
 .hero-badge{display:inline-block;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);color:#F4D58D;font-size:0.75rem;letter-spacing:0.20em;text-transform:uppercase;padding:7px 20px;border-radius:100px;margin-bottom:22px;backdrop-filter:blur(8px);position:relative;z-index:2}
@@ -193,17 +198,27 @@ footer{background:#1C1A24;color:rgba(255,255,255,0.5);text-align:center;padding:
 footer strong{color:#fff;font-size:1.05rem}
 footer .fem{font-size:2rem;display:block;margin-bottom:12px}
 
-@media(prefers-reduced-motion:reduce){.hero-plane,.scroll-arrow,.hero-flags{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero-plane,.scroll-arrow,.hero-flags,.hero-mist{animation:none}}
 </style>
 </head>
 <body>
 
 <section class="hero">
   <div class="hero-bg"></div><div class="hero-stars"></div>
+  <div class="hero-sun"></div>
   <div class="hero-plane">✈️</div>
-  <svg class="hero-fuji" viewBox="0 0 1200 190" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,190 L380,60 Q420,30 460,60 L520,108 L560,80 L640,150 L760,55 Q800,25 840,55 L1200,190 Z" fill="rgba(255,255,255,0.10)"/>
-    <path d="M0,190 L420,95 Q460,68 500,95 L1200,190 Z" fill="rgba(255,255,255,0.07)"/>
+  <div class="hero-mist m1"></div><div class="hero-mist m2"></div>
+  <svg class="hero-fuji" viewBox="0 0 1200 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,300 L0,150 L140,95 L260,140 L380,68 L520,128 L640,82 L780,134 L920,78 L1060,126 L1200,88 L1200,300 Z" fill="rgba(185,214,218,0.16)"/>
+    <path d="M0,300 L0,186 L120,150 L240,200 L360,138 L470,190 L600,118 L730,184 L860,134 L1000,196 L1130,144 L1200,178 L1200,300 Z" fill="rgba(120,168,172,0.30)"/>
+    <path d="M0,300 L0,236 L160,206 L300,250 L440,200 L560,246 L700,194 L840,250 L980,210 L1120,256 L1200,224 L1200,300 Z" fill="rgba(40,92,98,0.55)"/>
+    <g fill="rgba(16,48,50,0.92)">
+      <polygon points="90,232 72,300 108,300"/><polygon points="175,250 161,300 189,300"/>
+      <polygon points="300,226 280,300 320,300"/><polygon points="430,248 415,300 445,300"/>
+      <polygon points="560,222 538,300 582,300"/><polygon points="690,247 674,300 706,300"/>
+      <polygon points="830,228 810,300 850,300"/><polygon points="980,249 965,300 995,300"/>
+      <polygon points="1110,231 1091,300 1129,300"/>
+    </g>
   </svg>
   <div class="hero-badge">Family Trip 2026 · Japan</div>
   <h1>輕井澤 × 草津群馬<br>× 信州長野</h1>
@@ -225,9 +240,9 @@ footer .fem{font-size:2rem;display:block;margin-bottom:12px}
   <div class="sec-title">三大據點・一路向北再向西</div>
   <p class="sec-desc">沿用「東京行」的編排邏輯：保留輕井澤高原據點，其餘改走群馬名湯與信州長野；午餐主打在地名物小吃，住宿延續度假旅館等級，最後一晚改住松本市區飯店收尾。</p>
   <div class="ov-grid">
-    <div class="ov-card c-kz"><div class="ov-icon">⛰️</div><div class="ov-title">輕井澤 Day 1–3</div><div class="ov-sub">虹夕諾雅連泊3晚<br>森林・湧泉・蕎麥・世遺絲廠</div></div>
+    <div class="ov-card c-kz"><div class="ov-icon">⛰️</div><div class="ov-title">輕井澤 Day 1–3</div><div class="ov-sub">虹夕諾雅連泊3晚 · 高原避暑<br>森林湧泉・王子outlet・世遺絲廠</div></div>
     <div class="ov-card c-fly" style="border-color:var(--sun)"><div class="ov-icon">♨️</div><div class="ov-title">草津・群馬 Day 4–5</div><div class="ov-sub">日本溫泉番付東之橫綱<br>湯畑・水沢烏龍・伊香保石段</div></div>
-    <div class="ov-card c-fj"><div class="ov-icon">🏔️</div><div class="ov-title">信州・長野 Day 6–8</div><div class="ov-sub">志賀草津絕景公路・雪猴<br>善光寺・國寶松本城</div></div>
+    <div class="ov-card c-fj"><div class="ov-icon">🏔️</div><div class="ov-title">信州・長野 Day 6–8</div><div class="ov-sub">志賀草津絕景公路・雪猴<br>美ヶ原高原避暑・國寶松本城</div></div>
     <div class="ov-card c-tk"><div class="ov-icon">🚗</div><div class="ov-title">自駕要點</div><div class="ov-sub">台灣駕照＋日文譯本<br>ETC・兒童座椅・山路規制</div></div>
   </div>
 </section>
@@ -253,13 +268,14 @@ footer .fem{font-size:2rem;display:block;margin-bottom:12px}
 
 <div class="day-block" id="d1">
   <div class="dh gr"><div class="dnum" style="color:#3A6B45">1<small>DAY</small></div><div class="dtxt"><div class="dd">📅 6 / 14（日）</div><h2>✈️ 抵達羽田，直奔輕井澤高原</h2><div class="dt">取車北上 · 百年釜飯 · 入住森林溫泉度假村</div></div></div>
-  <div class="route-bar"><span class="rt-label">🚗 今日<br>移動</span><a class="leg" href="https://maps.apple.com/?saddr=羽田空港&daddr=おぎのや横川店&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">羽田機場 ➜ 橫川釜飯</div><div class="lg-dist">🚗 170 km · 約2時20分 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=おぎのや横川店&daddr=星のや軽井沢&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">橫川釜飯 ➜ 虹夕諾雅</div><div class="lg-dist">🚗 23 km · 約35分 · 🍎 導航</div></div></a><a class="leg g" href="https://www.google.com/maps/dir/羽田空港/おぎのや横川店/星のや軽井沢" target="_blank" rel="noopener"><div><div class="lg-route">🗺️ 全日路線</div><div class="lg-dist">合計約 193 km · Google Maps</div></div></a></div>
+  <div class="route-bar"><span class="rt-label">🚗 今日<br>移動</span><a class="leg" href="https://maps.apple.com/?saddr=羽田空港&daddr=おぎのや横川店&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">羽田機場 ➜ 橫川釜飯</div><div class="lg-dist">🚗 170 km · 約2時20分 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=おぎのや横川店&daddr=軽井沢・プリンスショッピングプラザ&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">橫川釜飯 ➜ 輕井澤Outlet</div><div class="lg-dist">🚗 23 km · 約35分 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=軽井沢・プリンスショッピングプラザ&daddr=星のや軽井沢&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">輕井澤Outlet ➜ 虹夕諾雅</div><div class="lg-dist">🚗 4 km · 約10分 · 🍎 導航</div></div></a><a class="leg g" href="https://www.google.com/maps/dir/羽田空港/おぎのや横川店/軽井沢・プリンスショッピングプラザ/星のや軽井沢" target="_blank" rel="noopener"><div><div class="lg-route">🗺️ 全日路線</div><div class="lg-dist">合計約 197 km · Google Maps</div></div></a></div>
   <div class="tl">
     <div class="tli mv"><div class="si mv"><div class="st">上午班機</div><div class="sm">✈️ 桃園（TPE）→ 東京羽田（HND）</div><div class="sb">飛行約3小時。入境前備好 Visit Japan Web QR Code 快速通關（詳見📌備忘 #1）</div></div></div>
     <div class="tli mv"><div class="si mv"><div class="st">抵達後約1小時</div><div class="sm">🚗 羽田機場取車</div><div class="sb">出示台灣駕照＋日文譯本＋護照，確認兩張兒童安全座椅與ETC卡（備忘 #2、#3）</div></div></div>
     <div class="tli mv"><div class="si mv"><div class="st">車程約 2.5 小時</div><div class="sm">🛣️ 首都高 → 關越道 → 上信越道</div><div class="sb">中途於高速服務區（高坂SA/上里SA）休息，讓孩子放風</div></div></div>
     <div class="tli fd"><div class="vc" onclick="openM('oginoya')"><div class="vc-row"><div class="vc-img">🍚</div><div class="vc-body"><div class="vc-tag fo">午餐 · 群馬百年名物</div><div class="vc-name">おぎのや橫川店「峠の釜めし」</div><div class="vc-desc">1885年創業的傳奇釜飯，益子燒陶鍋裝盛，吃完鍋子可帶回家當紀念</div><div class="vc-meta"><span class="vc-time">14:00 – 15:00</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
-    <div class="tli bd"><div class="vc" onclick="openM('hoshinoya')"><div class="vc-row"><div class="vc-img">♨️</div><div class="vc-body"><div class="vc-tag ho">🏨 今晚住宿（連住 3 晚）</div><div class="vc-name">虹夕諾雅輕井澤（星のや軽井沢）</div><div class="vc-desc">谷之集落水畔別墅、蜻蜓之湯溫泉、嘉助山之懷石——日本頂級度假村代表作</div><div class="vc-meta"><span class="vc-time">16:30 入住</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+    <div class="tli hl"><div class="vc" onclick="openM('outlet')"><div class="vc-row"><div class="vc-img">🛍️</div><div class="vc-body"><div class="vc-tag se">購物 · 高原Outlet</div><div class="vc-name">輕井澤・王子購物廣場（Outlet）</div><div class="vc-desc">日本最大級暢貨中心之一，緊鄰輕井澤車站；逾200店、附中央草坪與兒童遊具，海拔940m涼爽好逛</div><div class="vc-meta"><span class="vc-time">15:40 – 17:15</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+     <div class="tli bd"><div class="vc" onclick="openM('hoshinoya')"><div class="vc-row"><div class="vc-img">♨️</div><div class="vc-body"><div class="vc-tag ho">🏨 今晚住宿（連住 3 晚）</div><div class="vc-name">虹夕諾雅輕井澤（星のや軽井沢）</div><div class="vc-desc">谷之集落水畔別墅、蜻蜓之湯溫泉、嘉助山之懷石——日本頂級度假村代表作</div><div class="vc-meta"><span class="vc-time">17:30 入住</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
   </div>
 </div>
 
@@ -319,7 +335,7 @@ footer .fem{font-size:2rem;display:block;margin-bottom:12px}
 </div>
 
 </div></div>
-<div class="cb fj"><div class="cb-inner"><h2>🏔️ 信州・長野</h2><p>Snow Monkey · Zenkoji · Matsumoto  ·  Day 6 – Day 8  ·  絕景公路與國寶城下町</p></div>
+<div class="cb fj"><div class="cb-inner"><h2>🏔️ 信州・長野</h2><p>Snow Monkey · Zenkoji · Matsumoto  ·  Day 6 – Day 8  ·  美ヶ原高原約2,000m，夏季約15–20°C</p></div>
 <svg class="wave" viewBox="0 0 1200 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,22 Q300,0 600,22 Q900,44 1200,22 L1200,44 L0,44Z" fill="#FBF8F1"/></svg></div>
 
 <div class="wrap"><div class="itin">
@@ -343,19 +359,20 @@ footer .fem{font-size:2rem;display:block;margin-bottom:12px}
     <div class="tli hl"><div class="vc" onclick="openM('zenkoji')"><div class="vc-row"><div class="vc-img">🙏</div><div class="vc-body"><div class="vc-tag si">⭐ 無宗派古剎</div><div class="vc-name">善光寺</div><div class="vc-desc">1400年歷史的國寶本堂，本堂下漆黑「戒壇巡禮」摸鎖祈福，孩子覺得超刺激</div><div class="vc-meta"><span class="vc-time">10:30 – 12:00</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
     <div class="tli fd"><div class="vc" onclick="openM('monzen')"><div class="vc-row"><div class="vc-img">🥟</div><div class="vc-body"><div class="vc-tag fo">午餐 · 信州在地小吃</div><div class="vc-name">善光寺門前 蕎麥 ＋ 烤餅（おやき）</div><div class="vc-desc">門前町的信州蕎麥與長野鄉土點心「おやき」（蔬菜餡蒸/烤餅），邊逛邊吃</div><div class="vc-meta"><span class="vc-time">12:00 – 13:15</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
     <div class="tli mv"><div class="si mv"><div class="st">13:30 – 15:00 | 車程約 1.5 小時</div><div class="sm">🛣️ 長野道 → 松本 → 扉溫泉</div><div class="sb">轉入山林，最後一段溪谷道路通往祕湯明神館</div></div></div>
-    <div class="tli bd"><div class="vc" onclick="openM('myojinkan')"><div class="vc-row"><div class="vc-img">🌿</div><div class="vc-body"><div class="vc-tag ho">🏨 今晚住宿</div><div class="vc-name">扉溫泉 明神館</div><div class="vc-desc">隱身溪谷的法國 Relais &amp; Châteaux 認證名宿，立湯露天風呂與山膳，等級比肩虹夕諾雅</div><div class="vc-meta"><span class="vc-time">15:30 入住</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+    <div class="tli bd"><div class="vc" onclick="openM('myojinkan')"><div class="vc-row"><div class="vc-img">🌿</div><div class="vc-body"><div class="vc-tag ho">🏨 今晚住宿</div><div class="vc-name">扉溫泉 明神館</div><div class="vc-desc">隱身溪谷的法國 Relais &amp; Châteaux 認證名宿，立湯露天風呂與山膳，等級比肩虹夕諾雅</div><div class="vc-meta"><span class="vc-time">16:00 入住</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
   </div>
 </div>
 
 <div class="day-block" id="d8">
-  <div class="dh bl"><div class="dnum" style="color:#2C5282">8<small>DAY</small></div><div class="dtxt"><div class="dd">📅 6 / 21（日）</div><h2>🏯 國寶松本城 → 松本市區</h2><div class="dt">黑色天守 · 青蛙街與中町通 · 山賊燒 · 入住市區飯店</div></div></div>
-  <div class="route-bar"><span class="rt-label">🚗 今日<br>移動</span><a class="leg" href="https://maps.apple.com/?saddr=扉温泉 明神館&daddr=松本城&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">扉溫泉 ➜ 松本城</div><div class="lg-dist">🚗 25 km · 約45分 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=松本城&daddr=大王わさび農場&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">松本城 ➜ 大王山葵農場（可選）</div><div class="lg-dist">🚗 20 km · 約30分 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=松本城&daddr=松本ホテル花月&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">松本城 ➜ 市區飯店</div><div class="lg-dist">🚗 1 km · 約5分 · 🍎 導航</div></div></a><a class="leg g" href="https://www.google.com/maps/dir/扉温泉 明神館/松本城/縄手通り/松本ホテル花月" target="_blank" rel="noopener"><div><div class="lg-route">🗺️ 全日路線</div><div class="lg-dist">合計約 30 km · Google Maps</div></div></a></div>
+  <div class="dh bl"><div class="dnum" style="color:#2C5282">8<small>DAY</small></div><div class="dtxt"><div class="dd">📅 6 / 21（日）</div><h2>🏔️ 美ヶ原高原避暑 → 國寶松本城</h2><div class="dt">2,000m雲上台地 · 黑色天守 · 青蛙街與中町通 · 山賊燒 · 入住市區飯店</div></div></div>
+  <div class="route-bar"><span class="rt-label">🚗 今日<br>移動</span><a class="leg" href="https://maps.apple.com/?saddr=扉温泉 明神館&daddr=美ヶ原高原美術館&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">扉溫泉 ➜ 美ヶ原高原</div><div class="lg-dist">🚗 13 km · 約30分 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=美ヶ原高原美術館&daddr=松本城&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">美ヶ原高原 ➜ 松本城</div><div class="lg-dist">🚗 30 km · 約1時 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=松本城&daddr=大王わさび農場&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">松本城 ➜ 大王山葵農場（可選）</div><div class="lg-dist">🚗 20 km · 約30分 · 🍎 導航</div></div></a><a class="leg" href="https://maps.apple.com/?saddr=松本城&daddr=松本ホテル花月&dirflg=d" target="_blank" rel="noopener"><div><div class="lg-route">松本城 ➜ 市區飯店</div><div class="lg-dist">🚗 1 km · 約5分 · 🍎 導航</div></div></a><a class="leg g" href="https://www.google.com/maps/dir/扉温泉 明神館/美ヶ原高原美術館/松本城/松本ホテル花月" target="_blank" rel="noopener"><div><div class="lg-route">🗺️ 全日路線</div><div class="lg-dist">合計約 45 km · Google Maps</div></div></a></div>
   <div class="tl">
-    <div class="tli hl"><div class="vc" onclick="openM('matsumotojo')"><div class="vc-row"><div class="vc-img">🏯</div><div class="vc-body"><div class="vc-tag si">⭐ 國寶天守</div><div class="vc-name">松本城</div><div class="vc-desc">日本現存最古老的五層六階黑色天守（國寶），護城河與北阿爾卑斯為背景，可登天守</div><div class="vc-meta"><span class="vc-time">10:00 – 11:30</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
-    <div class="tli fd"><div class="vc" onclick="openM('sanzoku')"><div class="vc-row"><div class="vc-img">🍗</div><div class="vc-body"><div class="vc-tag fo">午餐 · 松本在地小吃</div><div class="vc-name">山賊燒（山賊焼き）</div><div class="vc-desc">信州松本的靈魂B級美食——蒜味醬汁醃過的大塊炸雞腿，配信州蕎麥剛剛好</div><div class="vc-meta"><span class="vc-time">11:45 – 13:00</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
-    <div class="tli hl"><div class="vc" onclick="openM('nawate')"><div class="vc-row"><div class="vc-img">🐸</div><div class="vc-body"><div class="vc-tag si">景點 · 城下町散步</div><div class="vc-name">繩手通（青蛙街）＋ 中町通</div><div class="vc-desc">女鳥羽川畔的復古商店街，以青蛙為吉祥物；中町通的白壁倉庫雜貨好逛好拍</div><div class="vc-meta"><span class="vc-time">13:15 – 15:00</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+    <div class="tli hl"><div class="vc" onclick="openM('utsukushigahara')"><div class="vc-row"><div class="vc-img">🏔️</div><div class="vc-body"><div class="vc-tag si">⭐ 高原避暑 · 雲上台地</div><div class="vc-name">美ヶ原高原（美術館・牛群牧場）</div><div class="vc-desc">海拔約2,000m的廣闊台地，夏季僅約15–20°C；牛群悠遊、視野360°，緩坡步道好走，是全程最涼爽的清晨景點</div><div class="vc-meta"><span class="vc-time">08:30 – 10:00</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+     <div class="tli hl"><div class="vc" onclick="openM('matsumotojo')"><div class="vc-row"><div class="vc-img">🏯</div><div class="vc-body"><div class="vc-tag si">⭐ 國寶天守</div><div class="vc-name">松本城</div><div class="vc-desc">日本現存最古老的五層六階黑色天守（國寶），護城河與北阿爾卑斯為背景，可登天守</div><div class="vc-meta"><span class="vc-time">11:00 – 12:30</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+    <div class="tli fd"><div class="vc" onclick="openM('sanzoku')"><div class="vc-row"><div class="vc-img">🍗</div><div class="vc-body"><div class="vc-tag fo">午餐 · 松本在地小吃</div><div class="vc-name">山賊燒（山賊焼き）</div><div class="vc-desc">信州松本的靈魂B級美食——蒜味醬汁醃過的大塊炸雞腿，配信州蕎麥剛剛好</div><div class="vc-meta"><span class="vc-time">12:45 – 13:45</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+    <div class="tli hl"><div class="vc" onclick="openM('nawate')"><div class="vc-row"><div class="vc-img">🐸</div><div class="vc-body"><div class="vc-tag si">景點 · 城下町散步</div><div class="vc-name">繩手通（青蛙街）＋ 中町通</div><div class="vc-desc">女鳥羽川畔的復古商店街，以青蛙為吉祥物；中町通的白壁倉庫雜貨好逛好拍</div><div class="vc-meta"><span class="vc-time">14:00 – 15:30</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
     <div class="tli hl"><div class="si su"><div class="st">加碼選項（時間夠的話）</div><div class="sm">🌿 安曇野・大王山葵農場</div><div class="sb">日本最大山葵田，免費入園，現磨山葵霜淇淋；清流景色療癒，往返約1.5小時</div></div></div>
-    <div class="tli bd"><div class="vc" onclick="openM('matsumoto_hotel')"><div class="vc-row"><div class="vc-img">🏙️</div><div class="vc-body"><div class="vc-tag ho">🏨 最後一晚・市區飯店</div><div class="vc-name">松本ホテル花月（松本市區）</div><div class="vc-desc">緊鄰繩手通的民藝風老舖飯店，步行可達松本城與餐廳街，收尾最方便</div><div class="vc-meta"><span class="vc-time">15:30 入住</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
+    <div class="tli bd"><div class="vc" onclick="openM('matsumoto_hotel')"><div class="vc-row"><div class="vc-img">🏙️</div><div class="vc-body"><div class="vc-tag ho">🏨 最後一晚・市區飯店</div><div class="vc-name">松本ホテル花月（松本市區）</div><div class="vc-desc">緊鄰繩手通的民藝風老舖飯店，步行可達松本城與餐廳街，收尾最方便</div><div class="vc-meta"><span class="vc-time">16:00 入住</span><span class="vc-tap">👆 點選詳情</span></div></div></div></div></div>
   </div>
 </div>
 
@@ -406,6 +423,18 @@ footer .fem{font-size:2rem;display:block;margin-bottom:12px}
 
 <script>
 const MD={
+  outlet:{tag:'🛍️ 高原Outlet・購物',title:'軽井沢・王子購物廣場（Outlet）',em:'🛍️',bg:'linear-gradient(135deg,#E3EDDF,#B6CFA9)',
+    desc:'緊鄰輕井澤車站南口的大型暢貨中心，是日本最大級的 outlet 之一。逾200家品牌散布在開闊草坪與池畔之間，運動、服飾、童裝與餐廳一應俱全。中央有大片草坪與兒童遊具，海拔940m涼風徐徐、逛街也不悶熱，是抵達日順手採買的好起點。',
+    info:[{l:'店舖',v:'逾 200 間品牌'},{l:'位置',v:'輕井澤站南口徒步'},{l:'親子',v:'中央草坪・兒童遊具'},{l:'營業',v:'約 10:00–19:00（季節調整）'}],
+    tip:'💡 入口處先拿折價券手冊與樓層圖。腹地大，先鎖定想逛的區塊（運動／童裝）較有效率；距虹夕諾雅僅約10分車程，逛累了直接回旅館。',
+    web:'',map:'https://maps.google.com/?q=軽井沢プリンスショッピングプラザ',appleMap:'https://maps.apple.com/?q=Karuizawa+Prince+Shopping+Plaza'},
+
+  utsukushigahara:{tag:'🏔️ 高原避暑・雲上台地',title:'美ヶ原高原（美術館・牧場）',em:'🏔️',bg:'linear-gradient(135deg,#DDE6F2,#A9C0E0)',
+    desc:'橫跨松本與上田、海拔約2,000m的廣闊高原，是日本百名山之一。夏季氣溫僅約15–20°C，涼爽宜人；台地上牛群悠遊、視野360度可遠眺北阿爾卑斯。高原美術館戶外陳列大型雕刻，搭配緩坡草原步道，孩子能盡情奔跑，是全程最沁涼的避暑景點。',
+    info:[{l:'海拔',v:'約 2,000m・夏季 15–20°C'},{l:'路線',v:'ビーナスライン／扉峠（自駕）'},{l:'亮點',v:'美ヶ原高原美術館・牛群牧場'},{l:'步道',v:'緩坡草原・推車部分可行'}],
+    tip:'💡 高原風大、體感更涼，務必帶薄外套；午後易起霧，建議排清晨上山。山上加油站少，先在松本／扉溫泉側把油加滿。',
+    web:'',map:'https://maps.google.com/?q=美ヶ原高原美術館',appleMap:'https://maps.apple.com/?q=Utsukushigahara+Highland'},
+
   oginoya:{tag:'🍱 群馬名物・午餐',title:'横川 おぎのや・峠の釜めし',em:'🍱',bg:'linear-gradient(135deg,#F6EAD9,#E4C896)',
     desc:'信越本線橫川車站旁的百年名店，招牌「峠の釜めし」自1958年問世至今。栗子、雞肉、香菇、筍子鋪在炊飯上，盛在益子燒的小陶釜裡，孩子吃完還能把陶釜帶回家當紀念。從羽田出發上信越道，這裡是進入輕井澤前最經典的第一餐。',
     info:[{l:'招牌',v:'峠の釜めし（陶釜炊飯）'},{l:'人均',v:'約 ¥1,200'},{l:'適合',v:'孩子愛・陶釜可帶回'},{l:'位置',v:'橫川站旁・自駕好停'}],
