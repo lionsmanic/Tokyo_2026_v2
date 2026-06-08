@@ -126,7 +126,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--i
 .vc:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:var(--ai)}
 .vc-row{display:flex}
 .vc-img{width:96px;min-height:90px;flex-shrink:0;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:2.2rem;overflow:hidden}
-.vc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.vc-img img{width:100%;height:100%;min-height:90px;object-fit:cover;display:block}
 .vc-body{padding:14px 16px;flex:1;min-width:0}
 .vc-tag{font-size:0.70rem;font-weight:700;text-transform:uppercase;letter-spacing:0.10em;margin-bottom:4px}
 .vc-tag.si{color:var(--ai)}.vc-tag.fo{color:#9A6A06}.vc-tag.ho{color:var(--matcha)}.vc-tag.ac{color:var(--shu)}.vc-tag.se{color:#6B4FA1}
@@ -633,11 +633,43 @@ const MD={
     web:'https://matsumotohotel-kagetsu.com',map:'https://maps.google.com/?q=松本ホテル花月',appleMap:'https://maps.apple.com/?q=Matsumoto+Hotel+Kagetsu'}
 };
 
+const IMG={
+  oginoya:'https://lh3.googleusercontent.com/place-photos/AJRVUZNg1YmhjmhXBetr-TyZwtXxDxQJeRDUukriqaCTMe5H4fYad0Mf31jqTLY-jJzO1zt9I9e8b6AWU7OqC22AN4FWx8oSSi6C4BWM4_ZTXpK8fjB0_z2fSoZ6mQhy278cMA3PSnCtcynPa-Yw8Ho=s4800-w800-h600',
+  hoshinoya:'https://lh3.googleusercontent.com/place-photos/AJRVUZNLM-YXYTG9LdtmO1cAtW8MEvCKW6qnXw7UG8tlIJz1w-8S75JrOn_uVHrUhfbGVDnNcazQr6phHkv6QPoReOoZQPpYIWv0jXm5QESaJ6of0pHJkgLxPqcrwPCKub_NeHzvMhC1-NEVTXqg3ik=s4800-w800-h600',
+  kumoba:'https://lh3.googleusercontent.com/place-photos/AJRVUZP3jHwBqrJb4kdkW2YqC8CqL4JSI1-HTU1IVFEy3RtF0tj-4w5v5jHOpL12SZXEbal2DK4tW_GClCwUjg5fspGqq4hjzUvsjNOA52_ERW3I6YgCUMtr_C_aQ4KD_nKFCmRRce1ZQDB91AEIjA=s4800-w800-h600',
+  kawakamian:'https://lh3.googleusercontent.com/place-photos/AJRVUZOUnPumlrLyET81EnOn423CkAvyIsGr8_cPJfrj_fJC6q1WBTX-tZhrjCPJOgqP0DJdQJmjEdtGxPSIAeterdUZkQ9Q_0SzzIzPcL_pxVHLQF-HjAnKzO_KVlaCn9AseM1FNz-t36p-qpNiaqucVcsWEg=s4800-w800-h600',
+  harunire:'https://lh3.googleusercontent.com/place-photos/AJRVUZOR2EswVHs3KPz-hnx5btXaMeVKuj6wdBZe_2SfvDE2msFM3KzFj2LESxqhNV3UWUeCg41V383mSfZko-0hKEHMrOW9xBlDnOvdFBVIK2TfcTk2T-rglwzY3XHt2DlQwsfzGePQxkAAvh-VfJJs_HiGtw=s4800-w800-h600',
+  shiraito:'https://lh3.googleusercontent.com/place-photos/AJRVUZN_VqsvjQHLEIHhe8Egr2y456HTSj55jhpkjdFfIxBCECEaUioEpDuLpyT4pPNY4pyDx1kxx7lJBcCrhHUY4EQlrcHR9WpUYHaqdwbbYesXMM6SZZKg3_4TifbcsfTko0LEkLSnQM4WSv-TUC3LD_-Lcg=s4800-w800-h600',
+  meganebashi:'https://lh3.googleusercontent.com/place-photos/AJRVUZNhCg17ebCS5BIBWJkxV_OV8T8guVtIcwTA5JJI7ximSec6Efj95BFxDbud2sr9dZGARLY99CA7QO9B3KxwQ6lQkVQQ6qK1Askxbzh9eXT0MZQRgxBXlLYhErMe16wFmEDUooSecH24PZWm-jQ=s4800-w800-h600',
+  tomioka:'https://lh3.googleusercontent.com/place-photos/AJRVUZMBOu7R6x7CH7UTPbf2Ko5KjDu5uYMDMQk3tUISC-oiCBeI7TO0zUSU4RcxlMXi1TTTas8hNt-Dze55mIwu8twDLptiI-opEU01Atavt2Lixnehc-owxSB9OLe-U9Y3uVkWL2-gSqeCR0OHgg=s4800-w800-h600',
+  konnyaku:'https://lh3.googleusercontent.com/place-photos/AJRVUZNhcli_pqf9nw9xGRtHKuZ39iEttNcFKBB39m1ij7linEzFEo9Z4HQUQx0QMKWF1gQaBZeUKHazCghDZ5MbRd-xVBV-n-NfuJqUIuzlZe4GbQrK2lxxdu5d5idDeVUhz16J8STn5IvXQyrUIv7uuVit=s4800-w800-h600',
+  onioshidashi:'https://lh3.googleusercontent.com/place-photos/AJRVUZNpsG8KKg5U3eq6QYKqfuOlVGF2qBeW1ph2l8wQarkL9g8euWcyCt58HUmV7N0c9fMMCwObg_rTbKcv3M9wjjs426iS1I250Gb75ic6SwS7_-aNslT7Qe46gqzWFedB9-G72XAMXzM97q-fWLz9sxZJxA=s4800-w800-h600',
+  yubatake:'https://lh3.googleusercontent.com/place-photos/AJRVUZMZVTxHhqN_PMdcCtJmygHAVIRLEM_r_A6MfD6GRenUeW07AnJ1xQmXZUvPfF9NA1LhB61e8OwvmbRerEhIlhn76z8qwFZGJBDNqORwVEfqEjNPZzlrtD6UkzhDNI2CkJ_6tKBokZAWsxdqSkQ=s4800-w800-h600',
+  naraya:'https://lh3.googleusercontent.com/place-photos/AJRVUZOGCII1bqpext2uxGQBenHkfqr3FThucAa5Lm3rOkCk-NLd6lFzpoi7vyDkfRzg2oo_t5Rg8J-NcR5UzF8fmB_H-9arSoduQlDhyMiwPaUEyw-MkH7IoGu-Cao6HCUfImrFjkRqUCGcfPqCkg=s4800-w800-h600',
+  mizusawa:'',
+  greenmaki:'https://lh3.googleusercontent.com/place-photos/AJRVUZM_jzQV3xFL85qKchxh9Myg1ZB5laCjcGRpEwF48Mcahx25UOPKsZjMSMrkFHgpIpcSumBBJUeFU2KnQ7VgeMnqTF6PeciS3ARAZwKRUsthQN44IY36UD--A1KTV8S9zrxR-xHbt2w2n9DB3FNXm874HA=s4800-w800-h600',
+  ikaho:'https://lh3.googleusercontent.com/place-photos/AJRVUZOgVnc93Sm7wEH-I8EJb5c3myB3-79t5wK91TbgY28x15WwDXooe-MKsvzrV-7BWZfu4sAuVW8bFOs4zL4WOt09M8xUn2rbXamc5t1tpp-6c5Ez_qOAJ4iS9pWulI3KlpAmObWX49-tMAatdNE=s4800-w800-h600',
+  shigakusatsu:'https://lh3.googleusercontent.com/place-photos/AJRVUZO3cV-CiSxGI5EWLR7ugJyq4Y5hvPA-9E8gtCQsTi0AKMB4sXWI43xdfGnWamV-g2EZNEVZ4bnSnM7XcQTcTqgrz6wULH9vEWHI0UGqEPMnHUfl4P9SGWK90kpXm1bfuFazN4mWRYFqdqAsJQ=s4800-w800-h600',
+  snowmonkey:'https://lh3.googleusercontent.com/place-photos/AJRVUZMMFqS7bHVAjIysQE9K4g99iVwp1MrQ4KoJa_t_LJu4bvOF37Khp_oWHfQqDVSFJ9R23Km_8QzoSKwxqdLXLRpF3xOGHc6MEYwCezaAo8Nu-o2pVTbbyWWuE0xRU-4e0JhUYnGWKQJ3u8xMhhJgCvCZBw=s4800-w800-h600',
+  yorozuya:'https://lh3.googleusercontent.com/place-photos/AJRVUZNawdBT-P3JaM1qckxh1x52Wq8I_EjsT3odYNlAhPXgMV7u9-nlE5Qc5_CPdGjBfNLSKBTfg5zSL_IrTLhE_f2VuLtv5eKceuLMMUgAPssqUoINninDMLy7n2DZL7SBATgTJ1qVtO0v0xm-qhI=s4800-w800-h600',
+  zenkoji:'https://lh3.googleusercontent.com/place-photos/AJRVUZOQVBgb5rRe-dEsXVo-TIuIvgQf-TKA-KUgT8Izb1vqcV0gL-LgRmx5lANgHstFvOLa8111AFGaIE1vvCDW2u2WIzGojG8f5UN0FIsOVXZ5YWSXl90E3px3DktmknSaRaYJagscZocPGrXIxnQ=s4800-w800-h600',
+  monzen:'https://lh3.googleusercontent.com/place-photos/AJRVUZNOT2cQwgEI-7JwFjab8pWHwXjCeAa0JGn916IWwLJUVoHPKlaDZF8lQdIFk5ubkTNoOT21KTVkqjVDQ-p9OPYzIupr2qw9t2iuZrvDKxZNTZBQUyt4rDR1B-PgvNf6yDNYv9JMzc35eKwZM9Y=s4800-w800-h600',
+  myojinkan:'https://lh3.googleusercontent.com/place-photos/AJRVUZO0LVZWEilGJKNnB5JB2prh0mJaASYzxBBtHyPZbURhCIH21bMaTplNVf-LNty1UDOfBQ9Teof6ixfZ9UoJPb5Ujzp8GNQ2KwwuLtMv-A8bbEPhmVG0cMlAHnjkkxbbSPw46WUBoOHZTubwzw=s4800-w800-h600',
+  utsukushigahara:'https://lh3.googleusercontent.com/place-photos/AJRVUZP7sQY-zCP17EDCGeKZAQ2A-UK0pRpDNbku2XPdaFmlWf68-V7gnM2XQbqlCPzsOQxOeqyGqEPkAYdmeb-49Y9rvUeHU5WBoVEKfo4KjstF0zSYTmROtU29pioeSl6uJZ4JfjskD4dT0P8hp3Mi4JVYSQ=s4800-w800-h600',
+  matsumotojo:'https://lh3.googleusercontent.com/place-photos/AJRVUZMUZPvSjgAJw1hSPNQCJSBT2T4tJBWc6wsGpBwf4Y0yBsVC_DSOtJj8pm8sdJHWvmeYQd49fBt3mlgCRRDuAtPxkNT51jDkJy15083-kZmPyNNr9oRbUMxUVgcHlzCVJbF9fKaVjpBh3jvl8IJ3Norvew=s4800-w800-h600',
+  sanzoku:'https://lh3.googleusercontent.com/place-photos/AJRVUZOMAPbrv8Uxxu9eBKTLT_ccRLm1ENbtt5Mv1txPOxErsY2TnedZczn6vHqbqQ45Pip5LF-RBGyvKYfo8wFdDH1aFLT3T9PecgVmAl5ySDtFm6an_nheypMMjtRJI7_fT_ZhTnzcNkqCE8rAHw=s4800-w800-h600',
+  nawate:'https://lh3.googleusercontent.com/place-photos/AJRVUZPKhHVRA4pD--DmfOCQN5mNN1rR1Y3oBjdKrye5pUx7sxcdXGMNzOo9USK-cp7HkLFh6xQ-KsSYiQLgXtyx5x0NMlX0nNaOIG6uQQok-HETcHU3ONURB_t3oZTZ-IhSfODwlTafOy3zrZFzyQ=s4800-w800-h600',
+  matsumoto_hotel:'https://lh3.googleusercontent.com/place-photos/AJRVUZP_T8IeYQUN0j7BYnd7iGpmhK2gOy32vuiZxevWiidbsRLiyEqFkGUCIEkXqk7KlJTiThwAyblAB9eVp2N3vpbnLRYTdQhapqSGpEZNw78L_5vd6kRWWprwLAyMEvfEnPrZWB5pJsqdcNodmvQ=s4800-w800-h600',
+  outlet:'https://lh3.googleusercontent.com/place-photos/AJRVUZN7sYHGL4sBrHln7cG99KoLbWoB8waXxTQTFQY06QCIK5qC0S5bheF11rqjfOze9BdkGnShvJK8jtdNCcF-vqeTz2_CaF7kIRewFeiwJMKZPfT9BINkbqf3-f2IOdUg2rnXbpemIVQ_hqXtUg=s4800-w800-h600',
+  shimonita:'https://lh3.googleusercontent.com/place-photos/AJRVUZOacNcrezOF8QmyD1xyT_JBIlyoDCWDee0hSCw_ojQkeTGDY7usXvKuLL4lJCVlnr4aKwYQg7wDsmRbtmFtZ0SK8RnUUrf5mYAisf1_CRLoAlgrgHJzrKnOWKOFa0Dj4YXRZYK4SNXO7RxA3Rq5Lils=s4800-w800-h600'
+};
+
 function openM(id){
   const d=MD[id];if(!d)return;
   document.getElementById('mTag').textContent=d.tag;
-  const hero=d.img
-    ?`<img class="m-img" src="${d.img}" alt="${d.title}" loading="lazy" onerror="this.style.display='none'">`
+  const _src=d.img||IMG[id];
+  const hero=_src
+    ?`<img class="m-img" src="${_src}" alt="${d.title}" loading="lazy" onerror="this.outerHTML='<div class=\\'m-em\\' style=\\'background:${d.bg||'linear-gradient(135deg,#EDF3FA,#C5D8EE)'}\\'>${d.em||'📍'}</div>'">`
     :`<div class="m-em" style="background:${d.bg||'linear-gradient(135deg,#EDF3FA,#C5D8EE)'}">${d.em||'📍'}</div>`;
   const info=d.info?`<div class="m-grid">${d.info.map(i=>`<div class="m-item"><div class="lbl">${i.l}</div><div class="val">${i.v}</div></div>`).join('')}</div>`:'';
   const tip=d.tip?`<div class="m-tip"><strong>📝 旅行小訣竅</strong>${d.tip}</div>`:'';
@@ -667,11 +699,11 @@ const obs=new IntersectionObserver(entries=>{
 dayIds.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
 
 document.querySelectorAll('.vc[onclick]').forEach(vc=>{
-  const m=vc.getAttribute('onclick').match(/openM\('([^']+)'\)/);
-  if(m&&MD[m[1]]&&MD[m[1]].book){
-    const meta=vc.querySelector('.vc-meta');
-    if(meta){const s=document.createElement('span');s.className='bk-flag';s.textContent='📌 '+(MD[m[1]].bookTag||'需預約');meta.insertBefore(s,meta.firstChild);}
-  }
+  const m=vc.getAttribute('onclick').match(/openM\('([^']+)'\)/);if(!m)return;
+  const id=m[1];const d=MD[id];if(!d)return;
+  const src=d.img||IMG[id];const box=vc.querySelector('.vc-img');
+  if(src&&box){const em=box.textContent.trim();const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';im.onerror=function(){box.textContent=em;};box.textContent='';box.appendChild(im);}
+  if(d.book){const meta=vc.querySelector('.vc-meta');if(meta){const s=document.createElement('span');s.className='bk-flag';s.textContent='📌 '+(d.bookTag||'需預約');meta.insertBefore(s,meta.firstChild);}}
 });
 </script>
 </body>
